@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>般若波罗蜜多心经</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f9f7f1;
+            color: #333;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(249, 247, 241, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(51, 51, 51, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #567a6a;
+            letter-spacing: 2px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 25px;
+            left: 20px;
+            z-index: 1001;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #567a6a;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Navigation Sidebar */
+        .navigation {
+            width: 25%;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            left: 0;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #444;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .nav-link:hover {
+            background-color: #f0f8f0;
+            border-left-color: #3a7d44;
+            color: #3a7d44;
+        }
+
+        .nav-link.active {
+            background-color: #e8f5e8;
+            border-left-color: #567a6a;
+            color: #567a6a;
+            font-weight: 500;
+        }
+
+        .section-number {
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 25%;
+            width: 75%;
+            padding: 40px 60px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #567a6a;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5e8;
+        }
+
+        .section-content {
+            font-size: 18px;
+            line-height: 2;
+            color: #444;
+            text-align: justify;
+            letter-spacing: 1px;
+        }
+
+        .mantra {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 500;
+            color: #3a7d44;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f8f0;
+            border-radius: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header h1 {
+                font-size: 22px;
+                padding-left: 60px;
+            }
+
+            .navigation {
+                width: 280px;
+                transform: translateX(-100%);
+            }
+
+            .navigation.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .section-content {
+                font-size: 16px;
+                line-height: 1.9;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .mantra {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        .navigation::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .navigation::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .navigation::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .navigation::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header class="header">
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <h1>般若波罗蜜多心经</h1>
+    </header>
+
+    <!-- Mobile Overlay -->
+    <div class="overlay" onclick="closeMenu()"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Sidebar -->
+        <nav class="navigation" id="navigation">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#section1" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">1.</span>观自在菩萨
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section2" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">2.</span>舍利子，色不异空
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section3" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">3.</span>是诸法空相
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section4" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">4.</span>是故空中无色
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section5" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">5.</span>无色声香味触法
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section6" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">6.</span>无无明
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section7" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">7.</span>无苦集灭道
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section8" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">8.</span>菩提萨埵
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section9" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">9.</span>无挂碍故
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section10" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">10.</span>三世诸佛
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section11" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">11.</span>故知般若波罗蜜多
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#section12" class="nav-link" onclick="closeMenu()">
+                        <span class="section-number">12.</span>般若波罗蜜多咒
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section id="section1" class="section">
+                <h2 class="section-title">第一节：观自在菩萨</h2>
+                <div class="section-content">
+                    观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。
+                </div>
+            </section>
+
+            <section id="section2" class="section">
+                <h2 class="section-title">第二节：色空不二</h2>
+                <div class="section-content">
+                    舍利子，色不异空，空不异色；色即是空，空即是色；受想行识，亦复如是。
+                </div>
+            </section>
+
+            <section id="section3" class="section">
+                <h2 class="section-title">第三节：诸法空相</h2>
+                <div class="section-content">
+                    舍利子，是诸法空相，不生不灭，不垢不净，不增不减。
+                </div>
+            </section>
+
+            <section id="section4" class="section">
+                <h2 class="section-title">第四节：空中无色</h2>
+                <div class="section-content">
+                    是故空中无色，无受想行识，无眼耳鼻舌身意，
+                </div>
+            </section>
+
+            <section id="section5" class="section">
+                <h2 class="section-title">第五节：无六尘六界</h2>
+                <div class="section-content">
+                    无色声香味触法，无眼界，乃至无意识界；
+                </div>
+            </section>
+
+            <section id="section6" class="section">
+                <h2 class="section-title">第六节：无十二因缘</h2>
+                <div class="section-content">
+                    无无明，亦无无明尽，乃至无老死，亦无老死尽；
+                </div>
+            </section>
+
+            <section id="section7" class="section">
+                <h2 class="section-title">第七节：无四圣谛</h2>
+                <div class="section-content">
+                    无苦集灭道，无智亦无得，以无所得故。
+                </div>
+            </section>
+
+            <section id="section8" class="section">
+                <h2 class="section-title">第八节：菩萨依般若</h2>
+                <div class="section-content">
+                    菩提萨埵依般若波罗蜜多故，心无挂碍；
+                </div>
+            </section>
+
+            <section id="section9" class="section">
+                <h2 class="section-title">第九节：究竟涅槃</h2>
+                <div class="section-content">
+                    无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。
+                </div>
+            </section>
+
+            <section id="section10" class="section">
+                <h2 class="section-title">第十节：三世诸佛</h2>
+                <div class="section-content">
+                    三世诸佛，依般若波罗蜜多故，得阿耨多罗三藐三菩提。
+                </div>
+            </section>
+
+            <section id="section11" class="section">
+                <h2 class="section-title">第十一节：般若神咒</h2>
+                <div class="section-content">
+                    故知般若波罗蜜多是大神咒，是大明咒，是无上咒，是无等等咒，
+                </div>
+            </section>
+
+            <section id="section12" class="section">
+                <h2 class="section-title">第十二节：般若波罗蜜多咒</h2>
+                <div class="section-content">
+                    能除一切苦，真实不虚。故说般若波罗蜜多咒，即说咒曰：
+                    <div class="mantra">
+                        羯帝羯帝，波罗羯帝，波罗僧羯帝，菩提萨婆诃。
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navigation');
+            const overlay = document.querySelector('.overlay');
+            nav.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        function closeMenu() {
+            const nav = document.getElementById('navigation');
+            const overlay = document.querySelector('.overlay');
+            nav.classList.remove('open');
+            overlay.classList.remove('show');
+        }
+
+        // Active section highlighting
+        function updateActiveSection() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    currentSection = section.id;
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 100;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active section on scroll
+        window.addEventListener('scroll', updateActiveSection);
+        
+        // Initialize active section
+        updateActiveSection();
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('navigation');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
